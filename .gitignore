@@ -1,0 +1,26 @@
+# Operating System Files
+.DS_Store
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# Editor & IDE Directories
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Build and Temp Directories
+node_modules/
+dist/
+build/
+.cache/
+.temp/
+*.log
+
+# Environment variables & secrets
+.env
+.env.local
+.env.*.local
