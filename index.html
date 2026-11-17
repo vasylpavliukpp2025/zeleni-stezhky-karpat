@@ -66,6 +66,7 @@
         <a href="#multimedia" class="nav-link text-sm font-medium text-[#9DB2A6] hover:text-emerald-400 transition-colors flex items-center gap-2"><i class="fa-solid fa-video text-emerald-400 text-xs" aria-hidden="true"></i> Медіа</a>
         <a href="#reviews" class="nav-link text-sm font-medium text-[#9DB2A6] hover:text-emerald-400 transition-colors flex items-center gap-2"><i class="fa-solid fa-star text-emerald-400 text-xs" aria-hidden="true"></i> Відгуки</a>
         <a href="#location" class="nav-link text-sm font-medium text-[#9DB2A6] hover:text-emerald-400 transition-colors flex items-center gap-2"><i class="fa-solid fa-map-location-dot text-emerald-400 text-xs" aria-hidden="true"></i> Локація</a>
+        <a href="#feedback" class="nav-link text-sm font-medium text-[#9DB2A6] hover:text-emerald-400 transition-colors flex items-center gap-2"><i class="fa-solid fa-envelope text-emerald-400 text-xs" aria-hidden="true"></i> Контакт</a>
       </nav>
 
       <!-- Дії користувача у шапці -->
@@ -612,34 +613,166 @@
       </div>
     </section>
 
-    <!-- ==================== 8. LEAD CAPTURE FORM (ФОРМА ЗАХОПЛЕННЯ ТА ЗАКЛИК ДО ДІЇ) ==================== -->
-    <section class="lead-capture-section py-16 bg-gradient-to-b from-[#0D1612] to-[#17241E] border-b border-[#263B31]" id="lead-capture" aria-labelledby="ctaTitle">
-      <div class="container max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <span class="badge badge-emerald inline-block px-3 py-1 rounded-full bg-emerald-950 border border-emerald-500/30 text-emerald-400 text-xs font-semibold uppercase tracking-wider mb-3">Отримайте маршрутні GPS-треки</span>
-        <h2 class="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-white leading-tight" id="ctaTitle">
-          Готові відчути справжню силу Карпат?
-        </h2>
-        <p class="text-sm sm:text-base text-[#9DB2A6] mt-3 max-w-2xl mx-auto leading-relaxed">
-          Залиште ваш Email або телефон, і ми надішлемо безкоштовний PDF-довідник карпатського еко-туриста, офіційні GPX-треки для навігатора та персональну консультацію гіда.
-        </p>
+    <!-- ==================== 8. ФОРМА ЗВОРОТНОГО ЗВ'ЯЗКУ (ЛР №9: Валідація та Доступність) ==================== -->
+    <section class="feedback-section py-16 bg-gradient-to-b from-[#0D1612] to-[#17241E] border-b border-[#263B31]" id="feedback" aria-labelledby="feedbackTitle">
+      <div class="container max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+          <span class="badge badge-emerald inline-block px-3 py-1 rounded-full bg-emerald-950 border border-emerald-500/30 text-emerald-400 text-xs font-semibold uppercase tracking-wider mb-3">Зворотний зв'язок</span>
+          <h2 class="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-white leading-tight" id="feedbackTitle">
+            Зв'яжіться з нами
+          </h2>
+          <p class="text-sm sm:text-base text-[#9DB2A6] mt-3 max-w-2xl mx-auto leading-relaxed">
+            Залиште свої контакти та повідомлення, і наш ліцензований гід ДСНС зв'яжеться з вами для консультації, бронювання туру чи відповіді на будь-яке запитання.
+          </p>
+        </div>
 
-        <form class="lead-form mt-8 flex flex-col sm:flex-row gap-3 max-w-xl mx-auto" onsubmit="event.preventDefault(); alert('Дякуємо! GPX-треки та пам\'ятку надіслано на ваш контакт.'); this.reset();">
-          <input
-            type="email"
-            required
-            placeholder="Введіть ваш Email..."
-            aria-label="Адреса електронної пошти для отримання треків"
-            class="flex-grow px-4 py-3.5 bg-[#0D1612] border border-[#263B31] focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 rounded-xl text-sm text-white placeholder-[#63786D] transition-all">
+        <!-- Адаптивна семантична форма зворотного зв'язку -->
+        <form class="feedback-form bg-[#17241E] border border-[#263B31] rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6" id="feedbackForm" novalidate>
+
+          <!-- Група 1: Ім'я та Емейл (2 колонки на md+) -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Поле: Ім'я -->
+            <div class="form-group">
+              <label for="username" class="block text-sm font-medium text-white mb-1.5">Ваше ім'я <span class="text-red-400">*</span></label>
+              <input
+                type="text"
+                id="username"
+                name="username"
+                required
+                minlength="2"
+                autocomplete="name"
+                placeholder="Наприклад, Олександр"
+                aria-describedby="usernameError"
+                aria-invalid="false"
+                class="w-full px-4 py-3 bg-[#0D1612] border border-[#263B31] rounded-xl text-sm text-white placeholder-[#63786D] transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500">
+              <p id="usernameError" class="hidden mt-1.5 text-xs text-red-400 flex items-center gap-1" role="alert">
+                <i class="fa-solid fa-circle-exclamation text-[10px]" aria-hidden="true"></i>
+                <span></span>
+              </p>
+            </div>
+
+            <!-- Поле: Електронна пошта -->
+            <div class="form-group">
+              <label for="email" class="block text-sm font-medium text-white mb-1.5">Електронна пошта <span class="text-red-400">*</span></label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                required
+                autocomplete="email"
+                placeholder="user@gmail.com"
+                aria-describedby="emailError"
+                aria-invalid="false"
+                class="w-full px-4 py-3 bg-[#0D1612] border border-[#263B31] rounded-xl text-sm text-white placeholder-[#63786D] transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500">
+              <p id="emailError" class="hidden mt-1.5 text-xs text-red-400 flex items-center gap-1" role="alert">
+                <i class="fa-solid fa-circle-exclamation text-[10px]" aria-hidden="true"></i>
+                <span></span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Поле: Номер телефону -->
+          <div class="form-group">
+            <label for="phone" class="block text-sm font-medium text-white mb-1.5">Номер телефону <span class="text-red-400">*</span></label>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              required
+              autocomplete="tel"
+              placeholder="+380501234567"
+              maxlength="13"
+              aria-describedby="phoneError"
+              aria-invalid="false"
+              class="w-full px-4 py-3 bg-[#0D1612] border border-[#263B31] rounded-xl text-sm text-white placeholder-[#63786D] transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500">
+            <p id="phoneError" class="hidden mt-1.5 text-xs text-red-400 flex items-center gap-1" role="alert">
+              <i class="fa-solid fa-circle-exclamation text-[10px]" aria-hidden="true"></i>
+              <span></span>
+            </p>
+          </div>
+
+          <!-- Поле: Текст повідомлення -->
+          <div class="form-group">
+            <label for="message" class="block text-sm font-medium text-white mb-1.5">Ваше повідомлення <span class="text-red-400">*</span></label>
+            <textarea
+              id="message"
+              name="message"
+              required
+              minlength="10"
+              rows="4"
+              placeholder="Опишіть ваше запитання, побажання чи деталі бронювання туру (мінімум 10 символів)..."
+              aria-describedby="messageError"
+              aria-invalid="false"
+              class="w-full px-4 py-3 bg-[#0D1612] border border-[#263B31] rounded-xl text-sm text-white placeholder-[#63786D] transition-all duration-200 resize-y min-h-[100px] focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500"></textarea>
+            <p id="messageError" class="hidden mt-1.5 text-xs text-red-400 flex items-center gap-1" role="alert">
+              <i class="fa-solid fa-circle-exclamation text-[10px]" aria-hidden="true"></i>
+              <span></span>
+            </p>
+          </div>
+
+          <!-- Поле: Чекбокс згоди з політикою конфіденційності -->
+          <div class="form-group">
+            <label for="agreement" class="flex items-start gap-3 cursor-pointer group">
+              <input
+                type="checkbox"
+                id="agreement"
+                name="agreement"
+                required
+                aria-describedby="agreementError"
+                aria-invalid="false"
+                class="mt-0.5 w-5 h-5 rounded border-[#263B31] bg-[#0D1612] accent-emerald-500 cursor-pointer flex-shrink-0">
+              <span class="text-xs sm:text-sm text-[#9DB2A6] leading-relaxed group-hover:text-white transition-colors">
+                Я погоджуюся з <a href="#" class="text-emerald-400 underline underline-offset-2 hover:text-emerald-300">політикою конфіденційності</a> та надаю згоду на обробку моїх персональних даних. <span class="text-red-400">*</span>
+              </span>
+            </label>
+            <p id="agreementError" class="hidden mt-1.5 text-xs text-red-400 flex items-center gap-1 ml-8" role="alert">
+              <i class="fa-solid fa-circle-exclamation text-[10px]" aria-hidden="true"></i>
+              <span></span>
+            </p>
+          </div>
+
+          <!-- Кнопка відправки -->
           <button
             type="submit"
-            class="px-6 py-3.5 bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-semibold text-sm rounded-xl shadow-lg shadow-emerald-950/50 transition-all flex items-center justify-center gap-2">
-            <i class="fa-solid fa-paper-plane text-xs" aria-hidden="true"></i>
-            Отримати GPX-треки
+            id="feedbackSubmitBtn"
+            class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-500 active:scale-[0.98] text-white font-semibold text-sm rounded-xl shadow-lg shadow-emerald-950/50 transition-all flex items-center justify-center gap-2.5 min-h-[48px] focus:outline-none focus:ring-4 focus:ring-emerald-500/30">
+            <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+            Надіслати повідомлення
           </button>
+
+          <p class="text-[11px] text-[#63786D] text-center">Поля, позначені <span class="text-red-400">*</span>, є обов'язковими для заповнення.</p>
         </form>
-        <p class="text-[11px] text-[#63786D] mt-3">Без спаму. 100% захист персональних даних відповідно до політики конфіденційності.</p>
       </div>
     </section>
+
+    <!-- ==================== МОДАЛЬНЕ ВІКНО УСПІХУ (ЛР №9) ==================== -->
+    <div
+      class="hidden fixed inset-0 z-[60] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4"
+      id="feedbackModalOverlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="feedbackModalTitle"
+      aria-hidden="true">
+      <div class="bg-[#17241E] border border-emerald-500/40 rounded-2xl max-w-md w-full p-6 sm:p-8 relative shadow-2xl text-center" id="feedbackSuccessModal">
+        <!-- Іконка успіху -->
+        <div class="w-16 h-16 mx-auto mb-5 rounded-full bg-emerald-950 border-2 border-emerald-500 flex items-center justify-center">
+          <i class="fa-solid fa-check text-emerald-400 text-2xl" aria-hidden="true"></i>
+        </div>
+
+        <h3 id="feedbackModalTitle" class="text-xl font-display font-bold text-white mb-2">Повідомлення надіслано!</h3>
+        <p class="text-sm text-[#9DB2A6] leading-relaxed mb-6">
+          Форма успішно пройшла клієнтську валідацію. Демонстрація успішного надсилання.<br>
+          <span class="text-xs text-[#63786D] mt-1 block">(Реального бекенду не підключено — це навчальна демонстрація ЛР №9)</span>
+        </p>
+
+        <button
+          type="button"
+          id="feedbackModalClose"
+          class="px-8 py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm rounded-xl transition-all focus:outline-none focus:ring-4 focus:ring-emerald-500/30">
+          <i class="fa-solid fa-xmark mr-1.5" aria-hidden="true"></i> Закрити
+        </button>
+      </div>
+    </div>
 
     <!-- ==================== 9. BOOKING MODAL ==================== -->
     <div class="modal-overlay hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -703,6 +836,7 @@
           <li><a href="#routes" class="hover:text-emerald-400 transition-colors">Маршрути 1–5 категорії</a></li>
           <li><a href="#reviews" class="hover:text-emerald-400 transition-colors">Відгуки мандрівників</a></li>
           <li><a href="#location" class="hover:text-emerald-400 transition-colors">Карта та метеодані</a></li>
+          <li><a href="#feedback" class="hover:text-emerald-400 transition-colors">Форма зворотного зв'язку</a></li>
         </ul>
       </div>
 
@@ -751,6 +885,8 @@
 
   <!-- JavaScript Engines -->
   <script src="assets/js/script.js"></script>
+  <!-- Модуль клієнтської валідації форми зворотного зв'язку (Лабораторна робота №9) -->
+  <script src="assets/js/validation.js"></script>
   <!-- Динамічний інформер (Лабораторна робота №7: асинхронне підключення) -->
   <script src="assets/js/weather-informer.js" async defer></script>
 </body>
