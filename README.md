@@ -1,6 +1,20 @@
 # 🌲 Зелені стежки Карпат (Zeleni Stezhky Karpat)
 
+[![Vercel Deployment](https://img.shields.io/badge/Deploy-Vercel-black?style=flat&logo=vercel)](https://zeleni-stezhky-karpat.vercel.app)
+[![Netlify Status](https://img.shields.io/badge/Deploy-Netlify-00C7B7?style=flat&logo=netlify)](https://zeleni-stezhky-lab8.netlify.app)
+[![GitHub Pages](https://img.shields.io/badge/Deploy-GitHub%20Pages-2ea44f?style=flat&logo=github)](https://vasylpavliukpp2025.github.io/zeleni-stezhky-karpat/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Tech Stack](https://img.shields.io/badge/Tech-HTML5%20%7C%20TailwindCSS%20%7C%20VanillaJS-emerald)](https://github.com/vasylpavliukpp2025/zeleni-stezhky-karpat)
+
 Інтерактивна еко-туристична вебплатформа нового покоління, створена для безпечного, прозорого та екологічно відповідального планування гірських мандрівок Українськими Карпатами.
+
+---
+
+## 🌐 Жива демонстрація (Live Demos)
+
+- **Production (Vercel CI/CD):** [https://zeleni-stezhky-karpat.vercel.app](https://zeleni-stezhky-karpat.vercel.app)
+- **Production (Netlify CI/CD):** [https://zeleni-stezhky-lab8.netlify.app](https://zeleni-stezhky-lab8.netlify.app)
+- **Production (GitHub Pages):** [https://vasylpavliukpp2025.github.io/zeleni-stezhky-karpat/](https://vasylpavliukpp2025.github.io/zeleni-stezhky-karpat/)
 
 ---
 
@@ -24,6 +38,20 @@
    - Поєднання Tailwind CSS та нативних CSS-змінних `:root` для миттєвого перемикання світлої/темної теми оформлення.
    - Висока доступність (WCAG 2.2 AA) та оптимізований показник Web Vitals.
 
+5. **Семантична форма зворотного зв'язку з клієнтською валідацією (ЛР №9):**
+   - Семантичні зв'язки `<label for>` та `<input id>` без використання плейсхолдерів замість підписів.
+   - Специфічні мобільні типи полів (`type="tel"`, `type="email"`) для активації оптимізованих розкладок клавіатури.
+   - Сувора валідація регулярними виразами (RegEx) для email та номера телефону (`+380XXXXXXXXX`).
+   - Обробка Edge Cases номера телефону: автопідстановка `+380` при введенні з нуля, фільтрація нецифрових символів у реальному часі.
+   - 4 UI-стани полів: Normal, Focus, Error, Success із відповідною стилізацією Tailwind CSS.
+   - Доступне модальне вікно успішної валідації з підтримкою клавіші Escape та захистом від випадкового закриття.
+
+6. **Динамічні медіакомпоненти та JS-бібліотеки через CDN (ЛР №10):**
+   - **Typed.js (v2):** анімація живого друкування ключових фраз у головному заголовку Hero-секції.
+   - **Swiper.js (v11):** сенсорний карусельний слайдер відгуків на чистому JavaScript (Vanilla JS) із циклом `loop: true`, автоплеєм (пауза при наведенні `pauseOnMouseEnter`), клікабельною пагінацією та адаптивними брейкпоінтами (1/2/3 слайди).
+   - **Fancybox (v5):** інтерактивна адаптивна фотогалерея «Краєвиди карпатських маршрутів» із групуванням в єдиний альбом через `data-fancybox="karpaty-gallery"`, плавним переходом `fade` та зумом деталей до 3x (Panzoom).
+   - **Архітектурна доставка CDN:** підключення стилів у `<head>` проти FOUC, скрипти перед `</body>`, безпечна ініціалізація за подією `DOMContentLoaded` у файлі `assets/js/plugins-init.js`.
+
 ---
 
 ## 📂 Структура проєкту
@@ -32,13 +60,15 @@
 zeleni-stezhky-karpat/
 ├── assets/
 │   ├── css/
-│   │   └── style.css            # Додаткові стилі, кастомні компоненти та токени теми
+│   │   └── style.css            # Додаткові стилі, кастомні компоненти, стилі Swiper та токени теми
 │   ├── images/                  # Оптимізовані векторні та растрові ілюстрації (WebP, SVG, JPG)
 │   ├── icons/                   # Піктограми переваг та інтерфейсу
 │   └── js/
 │       ├── script.js            # Логіка інтерактивного калькулятора, модалок і тем
-│       └── weather-informer.js  # Скрипт динамічного віджета погоди Карпат
-├── index.html                   # Семантична розмітка головного лендингу
+│       ├── weather-informer.js  # Скрипт динамічного віджета погоди Карпат
+│       ├── validation.js        # Модуль клієнтської валідації форми та Edge Cases (ЛР №9)
+│       └── plugins-init.js      # Конфігурація та запуск плагінів Swiper, Fancybox, Typed.js (ЛР №10)
+├── index.html                   # Семантична розмітка головного лендингу, слайдера, галереї та форми
 ├── netlify.toml                 # Конфігурація розгортання та безпекових заголовків Netlify
 ├── .gitignore                   # Виключення системних файлів та тимчасових кешів
 └── README.md                    # Документація проєкту
@@ -50,7 +80,7 @@ zeleni-stezhky-karpat/
 
 1. Клонувати репозиторій:
    ```bash
-   git clone https://github.com/v-pavliuk/zeleni-stezhky-karpat.git
+   git clone https://github.com/vasylpavliukpp2025/zeleni-stezhky-karpat.git
    cd zeleni-stezhky-karpat
    ```
 
@@ -68,9 +98,20 @@ zeleni-stezhky-karpat/
 
 ---
 
+## 📦 Регламент контролю версій (Conventional Commits)
+
+У проєкті дотримується суворий регламент фіксації змін за стандартом **Conventional Commits 1.0**:
+- `feat:` — реалізація нової функціональності (форма зворотного зв'язку, калькулятор, віджет погоди);
+- `style:` — правки оформлення, типографіки, відступів та класів Tailwind CSS;
+- `fix:` — усунення дефектів адаптивності, перекриття меню чи помилок скриптів;
+- `docs:` — оновлення технічної документації та README;
+- `refactor:` — оптимізація коду без зміни кінцевої поведінки інтерфейсу.
+
+---
+
 ## 👨‍💻 Автор та академічна інформація
 
-- **Студент:** Павлюк Владислав Володимирович
+- **Студент:** Павлюк Василь Володимирович
 - **Група:** ПП-25 (Комп'ютерні науки)
 - **Дисципліна:** «Технології веброзробки та дизайну»
 - **Кафедра:** Систем автоматизованого проектування (САП)

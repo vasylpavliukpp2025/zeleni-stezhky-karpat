@@ -1506,3 +1506,76 @@ article.user-review .review-text {
   height: 100%;
   border: 0;
 }
+
+/* ==================== 15. JS PLUGINS CUSTOM THEME (ЛР №10) ==================== */
+/* Swiper.js Navigation & Pagination */
+.reviews-swiper {
+  width: 100%;
+  padding-bottom: 50px !important;
+}
+
+.reviews-swiper .swiper-pagination-bullet {
+  background: #63786D;
+  opacity: 0.5;
+  transition: all 0.3s ease;
+}
+
+.reviews-swiper .swiper-pagination-bullet-active {
+  background: #10B981 !important;
+  opacity: 1;
+  width: 24px;
+  border-radius: 4px;
+}
+
+.reviews-swiper .swiper-button-prev,
+.reviews-swiper .swiper-button-next {
+  color: #10B981 !important;
+  background: rgba(23, 36, 30, 0.85);
+  border: 1px solid #263B31;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  backdrop-filter: blur(4px);
+  transition: all 0.2s ease;
+}
+
+.reviews-swiper .swiper-button-prev:after,
+.reviews-swiper .swiper-button-next:after {
+  font-size: 16px !important;
+  font-weight: bold;
+}
+
+.reviews-swiper .swiper-button-prev:hover,
+.reviews-swiper .swiper-button-next:hover {
+  background: #059669;
+  color: #ffffff !important;
+  border-color: #10B981;
+  transform: scale(1.08);
+}
+
+/* Typed.js Cursor */
+.typed-cursor {
+  color: #10B981;
+  font-size: 1.1em;
+  opacity: 1;
+  animation: typedBlink 0.7s infinite;
+}
+
+@keyframes typedBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Fancybox v5 Overrides */
+.fancybox__backdrop {
+  background: rgba(13, 22, 18, 0.92) !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+.fancybox__caption {
+  font-family: 'Inter', sans-serif !important;
+  font-size: 0.9rem !important;
+  color: #F2F5F3 !important;
+  background: rgba(23, 36, 30, 0.8) !important;
+  border-top: 1px solid #263B31 !important;
+}

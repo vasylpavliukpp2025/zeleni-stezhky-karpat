@@ -15,6 +15,12 @@
   <!-- Font Awesome 6 (Icon Font) -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 
+  <!-- Swiper.js v11 CSS (Лабораторна робота №10: CDN) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+  <!-- Fancybox v5 CSS (Лабораторна робота №10: CDN) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css">
+
   <!-- Tailwind CSS CDN Engine (Лабораторна робота №7) -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -65,6 +71,7 @@
         <a href="#routes" class="nav-link text-sm font-medium text-[#9DB2A6] hover:text-emerald-400 transition-colors flex items-center gap-2"><i class="fa-solid fa-route text-emerald-400 text-xs" aria-hidden="true"></i> Маршрути</a>
         <a href="#multimedia" class="nav-link text-sm font-medium text-[#9DB2A6] hover:text-emerald-400 transition-colors flex items-center gap-2"><i class="fa-solid fa-video text-emerald-400 text-xs" aria-hidden="true"></i> Медіа</a>
         <a href="#reviews" class="nav-link text-sm font-medium text-[#9DB2A6] hover:text-emerald-400 transition-colors flex items-center gap-2"><i class="fa-solid fa-star text-emerald-400 text-xs" aria-hidden="true"></i> Відгуки</a>
+        <a href="#gallery" class="nav-link text-sm font-medium text-[#9DB2A6] hover:text-emerald-400 transition-colors flex items-center gap-2"><i class="fa-solid fa-images text-emerald-400 text-xs" aria-hidden="true"></i> Галерея</a>
         <a href="#location" class="nav-link text-sm font-medium text-[#9DB2A6] hover:text-emerald-400 transition-colors flex items-center gap-2"><i class="fa-solid fa-map-location-dot text-emerald-400 text-xs" aria-hidden="true"></i> Локація</a>
         <a href="#feedback" class="nav-link text-sm font-medium text-[#9DB2A6] hover:text-emerald-400 transition-colors flex items-center gap-2"><i class="fa-solid fa-envelope text-emerald-400 text-xs" aria-hidden="true"></i> Контакт</a>
       </nav>
@@ -101,7 +108,7 @@
           </div>
 
           <h1 class="hero-title text-3xl sm:text-4xl md:text-5xl font-display font-bold tracking-tight text-white leading-tight" id="heroTitle">
-            Точний онлайн-розрахунок вартості вашого <span class="text-emerald-400">еко-туру Карпатами</span>
+            Точний онлайн-розрахунок вартості вашого <span id="typedHeroText" class="text-emerald-400">еко-туру Карпатами</span>
           </h1>
 
           <p class="hero-subtitle text-base sm:text-lg text-[#9DB2A6] leading-relaxed max-w-2xl">
@@ -426,46 +433,96 @@
           <h2 class="section-title text-2xl sm:text-3xl font-display font-bold text-white" id="reviewsTitle">Що кажуть ті, хто вже пройшов стежками</h2>
         </div>
 
-        <!-- Сітка семантичних карток відгуків за W3C (Кейс точкового рефакторингу Pick Element) -->
-        <div class="reviews-grid grid grid-cols-1 md:grid-cols-3 gap-6">
-          <article class="user-review bg-[#17241E] border border-[#263B31] rounded-2xl p-6 flex flex-col justify-between hover:border-emerald-500/50 transition-all">
-            <div>
-              <header class="flex items-center justify-between pb-3 mb-3 border-b border-[#263B31]">
-                <strong class="user-name text-white font-semibold text-sm">Олексій Коваленко</strong>
-                <span class="user-route text-xs bg-emerald-950 text-emerald-400 px-2 py-0.5 rounded border border-emerald-500/30">Чорногора (4 дні)</span>
-              </header>
-              <p class="review-text text-xs sm:text-sm text-[#9DB2A6] leading-relaxed italic">
-                «Неймовірна організація, сучасне легке спорядження та спокій завдяки ліцензованому гіду ДСНС. Еко-підхід на найвищому рівні — після нашого табору не залишилося жодного сліду!»
-              </p>
-            </div>
-            <div class="review-stars text-amber-400 text-xs mt-4">⭐⭐⭐⭐⭐</div>
-          </article>
+        <!-- Інтерактивний карусельний слайдер Swiper.js (Лабораторна робота №10) -->
+        <div class="relative px-2 sm:px-6">
+          <div class="swiper reviews-swiper">
+            <div class="swiper-wrapper">
+              <!-- Слайд 1 -->
+              <div class="swiper-slide h-auto">
+                <article class="user-review h-full bg-[#17241E] border border-[#263B31] rounded-2xl p-6 flex flex-col justify-between hover:border-emerald-500/50 transition-all shadow-lg">
+                  <div>
+                    <header class="flex items-center justify-between pb-3 mb-3 border-b border-[#263B31]">
+                      <strong class="user-name text-white font-semibold text-sm">Олексій Коваленко</strong>
+                      <span class="user-route text-xs bg-emerald-950 text-emerald-400 px-2 py-0.5 rounded border border-emerald-500/30">Чорногора (4 дні)</span>
+                    </header>
+                    <p class="review-text text-xs sm:text-sm text-[#9DB2A6] leading-relaxed italic">
+                      «Неймовірна організація, сучасне легке спорядження та спокій завдяки ліцензованому гіду ДСНС. Еко-підхід на найвищому рівні — після нашого табору не залишилося жодного сліду!»
+                    </p>
+                  </div>
+                  <div class="review-stars text-amber-400 text-xs mt-4">⭐⭐⭐⭐⭐</div>
+                </article>
+              </div>
 
-          <article class="user-review bg-[#17241E] border border-[#263B31] rounded-2xl p-6 flex flex-col justify-between hover:border-emerald-500/50 transition-all">
-            <div>
-              <header class="flex items-center justify-between pb-3 mb-3 border-b border-[#263B31]">
-                <strong class="user-name text-white font-semibold text-sm">Марта Демчук</strong>
-                <span class="user-route text-xs bg-emerald-950 text-emerald-400 px-2 py-0.5 rounded border border-emerald-500/30">Мармароси (3 дні)</span>
-              </header>
-              <p class="review-text text-xs sm:text-sm text-[#9DB2A6] leading-relaxed italic">
-                «Вперше йшла у багатоденний похід. Калькулятор на сайті порахував абсолютно точну вартість без жодних сюрпризів під час поїздки. Теплий спальник та намет були в ідеальному стані.»
-              </p>
-            </div>
-            <div class="review-stars text-amber-400 text-xs mt-4">⭐⭐⭐⭐⭐</div>
-          </article>
+              <!-- Слайд 2 -->
+              <div class="swiper-slide h-auto">
+                <article class="user-review h-full bg-[#17241E] border border-[#263B31] rounded-2xl p-6 flex flex-col justify-between hover:border-emerald-500/50 transition-all shadow-lg">
+                  <div>
+                    <header class="flex items-center justify-between pb-3 mb-3 border-b border-[#263B31]">
+                      <strong class="user-name text-white font-semibold text-sm">Марта Демчук</strong>
+                      <span class="user-route text-xs bg-emerald-950 text-emerald-400 px-2 py-0.5 rounded border border-emerald-500/30">Мармароси (3 дні)</span>
+                    </header>
+                    <p class="review-text text-xs sm:text-sm text-[#9DB2A6] leading-relaxed italic">
+                      «Вперше йшла у багатоденний похід. Калькулятор на сайті порахував абсолютно точну вартість без жодних сюрпризів під час поїздки. Теплий спальник та намет були в ідеальному стані.»
+                    </p>
+                  </div>
+                  <div class="review-stars text-amber-400 text-xs mt-4">⭐⭐⭐⭐⭐</div>
+                </article>
+              </div>
 
-          <article class="user-review bg-[#17241E] border border-[#263B31] rounded-2xl p-6 flex flex-col justify-between hover:border-emerald-500/50 transition-all">
-            <div>
-              <header class="flex items-center justify-between pb-3 mb-3 border-b border-[#263B31]">
-                <strong class="user-name text-white font-semibold text-sm">Тарас Гринів</strong>
-                <span class="user-route text-xs bg-emerald-950 text-emerald-400 px-2 py-0.5 rounded border border-emerald-500/30">Горгани (2 дні)</span>
-              </header>
-              <p class="review-text text-xs sm:text-sm text-[#9DB2A6] leading-relaxed italic">
-                «Ходили сім'єю з двома підлітками. Інструктор навчив дітей безпеці та правилам розведення багаття за стандартом Leave No Trace. Раджу всім свідомим мандрівникам!»
-              </p>
+              <!-- Слайд 3 -->
+              <div class="swiper-slide h-auto">
+                <article class="user-review h-full bg-[#17241E] border border-[#263B31] rounded-2xl p-6 flex flex-col justify-between hover:border-emerald-500/50 transition-all shadow-lg">
+                  <div>
+                    <header class="flex items-center justify-between pb-3 mb-3 border-b border-[#263B31]">
+                      <strong class="user-name text-white font-semibold text-sm">Тарас Гринів</strong>
+                      <span class="user-route text-xs bg-emerald-950 text-emerald-400 px-2 py-0.5 rounded border border-emerald-500/30">Горгани (2 дні)</span>
+                    </header>
+                    <p class="review-text text-xs sm:text-sm text-[#9DB2A6] leading-relaxed italic">
+                      «Ходили сім'єю з двома підлітками. Інструктор навчив дітей безпеці та правилам розведення багаття за стандартом Leave No Trace. Раджу всім свідомим мандрівникам!»
+                    </p>
+                  </div>
+                  <div class="review-stars text-amber-400 text-xs mt-4">⭐⭐⭐⭐⭐</div>
+                </article>
+              </div>
+
+              <!-- Слайд 4 -->
+              <div class="swiper-slide h-auto">
+                <article class="user-review h-full bg-[#17241E] border border-[#263B31] rounded-2xl p-6 flex flex-col justify-between hover:border-emerald-500/50 transition-all shadow-lg">
+                  <div>
+                    <header class="flex items-center justify-between pb-3 mb-3 border-b border-[#263B31]">
+                      <strong class="user-name text-white font-semibold text-sm">Юлія Мельник</strong>
+                      <span class="user-route text-xs bg-emerald-950 text-emerald-400 px-2 py-0.5 rounded border border-emerald-500/30">Свидовець (3 дні)</span>
+                    </header>
+                    <p class="review-text text-xs sm:text-sm text-[#9DB2A6] leading-relaxed italic">
+                      «Озеро Догяска та хребет Свидовець на світанку — це щось неймовірне. Гід розрахував темп так, що група взагалі не втомилася, а їжа була смачнішою, ніж у ресторані!»
+                    </p>
+                  </div>
+                  <div class="review-stars text-amber-400 text-xs mt-4">⭐⭐⭐⭐⭐</div>
+                </article>
+              </div>
+
+              <!-- Слайд 5 -->
+              <div class="swiper-slide h-auto">
+                <article class="user-review h-full bg-[#17241E] border border-[#263B31] rounded-2xl p-6 flex flex-col justify-between hover:border-emerald-500/50 transition-all shadow-lg">
+                  <div>
+                    <header class="flex items-center justify-between pb-3 mb-3 border-b border-[#263B31]">
+                      <strong class="user-name text-white font-semibold text-sm">Андрій Савчук</strong>
+                      <span class="user-route text-xs bg-emerald-950 text-emerald-400 px-2 py-0.5 rounded border border-emerald-500/30">Піп Іван (3 дні)</span>
+                    </header>
+                    <p class="review-text text-xs sm:text-sm text-[#9DB2A6] leading-relaxed italic">
+                      «Вразила чітка взаємодія з гірською рятувальною службою ДСНС. Навіть коли ввечері пішов град, намети витримали на всі 100%, а інструктор миттєво зорієнтувався.»
+                    </p>
+                  </div>
+                  <div class="review-stars text-amber-400 text-xs mt-4">⭐⭐⭐⭐⭐</div>
+                </article>
+              </div>
             </div>
-            <div class="review-stars text-amber-400 text-xs mt-4">⭐⭐⭐⭐⭐</div>
-          </article>
+
+            <!-- Елементи керування Swiper -->
+            <div class="swiper-pagination mt-6"></div>
+            <div class="swiper-button-prev hidden sm:flex" aria-label="Попередній відгук"></div>
+            <div class="swiper-button-next hidden sm:flex" aria-label="Наступний відгук"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -613,7 +670,131 @@
       </div>
     </section>
 
-    <!-- ==================== 8. ФОРМА ЗВОРОТНОГО ЗВ'ЯЗКУ (ЛР №9: Валідація та Доступність) ==================== -->
+    <!-- ==================== 8. ADAPTIVE PHOTO GALLERY (ЛР №10: Fancybox v5) ==================== -->
+    <section class="gallery-section py-16 bg-[#0D1612]" id="gallery" aria-labelledby="galleryTitle">
+      <div class="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="section-header text-center max-w-3xl mx-auto mb-12">
+          <span class="badge badge-emerald inline-block px-3 py-1 rounded-full bg-emerald-950 border border-emerald-500/30 text-emerald-400 text-xs font-semibold uppercase tracking-wider mb-3">Фотогалерея експедицій</span>
+          <h2 class="section-title text-2xl sm:text-3xl font-display font-bold text-white" id="galleryTitle">Краєвиди карпатських маршрутів</h2>
+          <p class="section-subtitle text-sm sm:text-base text-[#9DB2A6] mt-3">
+            Доторкніться до дикої природи Карпат: панорамні двотисячники, кришталеві високогірні озера та заповідні полонини. Натисніть на будь-яке фото для інтерактивного перегляду та зуму.
+          </p>
+        </div>
+
+        <!-- Сітка галереї Fancybox v5 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Фото 1 -->
+          <a href="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1600&auto=format&fit=crop&q=80"
+             data-fancybox="karpaty-gallery"
+             data-caption="Чорногірський хребет на світанку: краєвид на Говерлу та Петрос. Фотоекспедиція 2026 р."
+             class="group relative rounded-2xl overflow-hidden block aspect-[4/3] border border-[#263B31] hover:border-emerald-500/60 transition-all shadow-xl bg-[#17241E]">
+            <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=600&auto=format&fit=crop&q=80"
+                 alt="Чорногірський хребет на світанку"
+                 loading="lazy"
+                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 cursor-zoom-in">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-80 group-hover:opacity-95 transition-opacity flex flex-col justify-end p-5">
+              <span class="text-xs font-mono text-emerald-400 uppercase tracking-wider">Чорногора • 2 061 м</span>
+              <h3 class="text-base font-bold text-white mt-1 group-hover:text-emerald-300 transition-colors flex items-center justify-between">
+                <span>Світанок над Говерлою</span>
+                <i class="fa-solid fa-magnifying-glass-plus text-sm text-emerald-400 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+              </h3>
+            </div>
+          </a>
+
+          <!-- Фото 2 -->
+          <a href="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1600&auto=format&fit=crop&q=80"
+             data-fancybox="karpaty-gallery"
+             data-caption="Льодовикове озеро Несамовите на висоті 1750 м під захистом скелястих схилів хребта."
+             class="group relative rounded-2xl overflow-hidden block aspect-[4/3] border border-[#263B31] hover:border-emerald-500/60 transition-all shadow-xl bg-[#17241E]">
+            <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&auto=format&fit=crop&q=80"
+                 alt="Високогірне озеро Несамовите"
+                 loading="lazy"
+                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 cursor-zoom-in">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-80 group-hover:opacity-95 transition-opacity flex flex-col justify-end p-5">
+              <span class="text-xs font-mono text-emerald-400 uppercase tracking-wider">Чорногора • 1 750 м</span>
+              <h3 class="text-base font-bold text-white mt-1 group-hover:text-emerald-300 transition-colors flex items-center justify-between">
+                <span>Озеро Несамовите</span>
+                <i class="fa-solid fa-magnifying-glass-plus text-sm text-emerald-400 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+              </h3>
+            </div>
+          </a>
+
+          <!-- Фото 3 -->
+          <a href="https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?w=1600&auto=format&fit=crop&q=80"
+             data-fancybox="karpaty-gallery"
+             data-caption="Скелі Мармароського масиву — знамениті «Гуцульські Альпи» на кордоні з Румунією."
+             class="group relative rounded-2xl overflow-hidden block aspect-[4/3] border border-[#263B31] hover:border-emerald-500/60 transition-all shadow-xl bg-[#17241E]">
+            <img src="https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?w=600&auto=format&fit=crop&q=80"
+                 alt="Мармароські скелі та урвища"
+                 loading="lazy"
+                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 cursor-zoom-in">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-80 group-hover:opacity-95 transition-opacity flex flex-col justify-end p-5">
+              <span class="text-xs font-mono text-emerald-400 uppercase tracking-wider">Мармароси • 1 936 м</span>
+              <h3 class="text-base font-bold text-white mt-1 group-hover:text-emerald-300 transition-colors flex items-center justify-between">
+                <span>Гуцульські Альпи</span>
+                <i class="fa-solid fa-magnifying-glass-plus text-sm text-emerald-400 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+              </h3>
+            </div>
+          </a>
+
+          <!-- Фото 4 -->
+          <a href="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1600&auto=format&fit=crop&q=80"
+             data-fancybox="karpaty-gallery"
+             data-caption="Реліктовий смерековий праліс та кам'яні розсипи (греготи) диких Горган."
+             class="group relative rounded-2xl overflow-hidden block aspect-[4/3] border border-[#263B31] hover:border-emerald-500/60 transition-all shadow-xl bg-[#17241E]">
+            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=600&auto=format&fit=crop&q=80"
+                 alt="Смерековий праліс Горган"
+                 loading="lazy"
+                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 cursor-zoom-in">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-80 group-hover:opacity-95 transition-opacity flex flex-col justify-end p-5">
+              <span class="text-xs font-mono text-emerald-400 uppercase tracking-wider">Горгани • Заповідник</span>
+              <h3 class="text-base font-bold text-white mt-1 group-hover:text-emerald-300 transition-colors flex items-center justify-between">
+                <span>Праліси та каміння</span>
+                <i class="fa-solid fa-magnifying-glass-plus text-sm text-emerald-400 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+              </h3>
+            </div>
+          </a>
+
+          <!-- Фото 5 -->
+          <a href="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1600&auto=format&fit=crop&q=80"
+             data-fancybox="karpaty-gallery"
+             data-caption="Оксамитові схили Свидовецького хребта та високогірні полонини біля озера Догяска."
+             class="group relative rounded-2xl overflow-hidden block aspect-[4/3] border border-[#263B31] hover:border-emerald-500/60 transition-all shadow-xl bg-[#17241E]">
+            <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600&auto=format&fit=crop&q=80"
+                 alt="Полонини Свидовця"
+                 loading="lazy"
+                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 cursor-zoom-in">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-80 group-hover:opacity-95 transition-opacity flex flex-col justify-end p-5">
+              <span class="text-xs font-mono text-emerald-400 uppercase tracking-wider">Свидовець • 1 883 м</span>
+              <h3 class="text-base font-bold text-white mt-1 group-hover:text-emerald-300 transition-colors flex items-center justify-between">
+                <span>Хребет Свидовець</span>
+                <i class="fa-solid fa-magnifying-glass-plus text-sm text-emerald-400 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+              </h3>
+            </div>
+          </a>
+
+          <!-- Фото 6 -->
+          <a href="https://images.unsplash.com/photo-1510312305653-8ed496efae75?w=1600&auto=format&fit=crop&q=80"
+             data-fancybox="karpaty-gallery"
+             data-caption="Еко-кемпінг під зоряним небом Карпат за кодексом Leave No Trace: тепло, спокій і безпека."
+             class="group relative rounded-2xl overflow-hidden block aspect-[4/3] border border-[#263B31] hover:border-emerald-500/60 transition-all shadow-xl bg-[#17241E]">
+            <img src="https://images.unsplash.com/photo-1510312305653-8ed496efae75?w=600&auto=format&fit=crop&q=80"
+                 alt="Нічний кемпінг під зорями"
+                 loading="lazy"
+                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 cursor-zoom-in">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-80 group-hover:opacity-95 transition-opacity flex flex-col justify-end p-5">
+              <span class="text-xs font-mono text-emerald-400 uppercase tracking-wider">Leave No Trace • Табір</span>
+              <h3 class="text-base font-bold text-white mt-1 group-hover:text-emerald-300 transition-colors flex items-center justify-between">
+                <span>Ніч під зорями Карпат</span>
+                <i class="fa-solid fa-magnifying-glass-plus text-sm text-emerald-400 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+              </h3>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 9. ФОРМА ЗВОРОТНОГО ЗВ'ЯЗКУ (ЛР №9: Валідація та Доступність) ==================== -->
     <section class="feedback-section py-16 bg-gradient-to-b from-[#0D1612] to-[#17241E] border-b border-[#263B31]" id="feedback" aria-labelledby="feedbackTitle">
       <div class="container max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-10">
@@ -835,6 +1016,7 @@
           <li><a href="#calculator" class="hover:text-emerald-400 transition-colors">Калькулятор туру</a></li>
           <li><a href="#routes" class="hover:text-emerald-400 transition-colors">Маршрути 1–5 категорії</a></li>
           <li><a href="#reviews" class="hover:text-emerald-400 transition-colors">Відгуки мандрівників</a></li>
+          <li><a href="#gallery" class="hover:text-emerald-400 transition-colors">Галерея експедицій</a></li>
           <li><a href="#location" class="hover:text-emerald-400 transition-colors">Карта та метеодані</a></li>
           <li><a href="#feedback" class="hover:text-emerald-400 transition-colors">Форма зворотного зв'язку</a></li>
         </ul>
@@ -889,5 +1071,18 @@
   <script src="assets/js/validation.js"></script>
   <!-- Динамічний інформер (Лабораторна робота №7: асинхронне підключення) -->
   <script src="assets/js/weather-informer.js" async defer></script>
+
+  <!-- ==================== JS-БІБЛІОТЕКИ ТА ПЛАГІНИ (Лабораторна робота №10) ==================== -->
+  <!-- 1. Swiper.js v11 (Мобільний сенсорний слайдер) -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <!-- 2. Fancybox v5 (Модальна фотогалерея та зум) -->
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
+
+  <!-- 3. Typed.js v2 (Ефект живого друкування тексту) -->
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+
+  <!-- 4. Скрипт конфігурації та ініціалізації медіаплагінів -->
+  <script src="assets/js/plugins-init.js"></script>
 </body>
 </html>
