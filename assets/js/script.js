@@ -85,12 +85,25 @@ document.addEventListener('DOMContentLoaded', () => {
     needSecondGuide: false
   };
 
+  // Defensive Programming Helpers (Lab 11 QA)
+  function sanitizeInt(value, min, max, fallback) {
+    const parsed = Number.parseInt(value, 10);
+    if (!Number.isFinite(parsed)) return fallback;
+    return Math.min(max, Math.max(min, parsed));
+  }
+
+  function safeMoney(amount) {
+    const safeVal = Number.isFinite(amount) && amount >= 0 ? Math.round(amount) : 0;
+    return safeVal.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₴';
+  }
+
   function updateGuideCards() {
     guideRadios.forEach(radio => {
       const card = radio.closest('.radio-card');
+      if (!card) return;
       if (radio.checked) {
         card.classList.add('selected');
-        state.guideTariff = parseInt(radio.value, 10);
+        state.guideTariff = sanitizeInt(radio.value, 0, 50000, 1800);
         state.guideName = state.guideTariff === 2800 ? 'ДСНС Pro Інструктор' : 'Стандартний гід';
       } else {
         card.classList.remove('selected');
@@ -101,16 +114,22 @@ document.addEventListener('DOMContentLoaded', () => {
   function calculate() {
     const startTime = performance.now();
 
+    // Defensive clamping of state
+    state.days = sanitizeInt(state.days, 1, 14, 3);
+    state.pax = sanitizeInt(state.pax, 1, 16, 3);
+    state.guideTariff = sanitizeInt(state.guideTariff, 0, 50000, 1800);
+    state.logistics = sanitizeInt(state.logistics, 0, 20000, 800);
+
     // 1. Days label
     const nights = Math.max(0, state.days - 1);
-    durationDisplay.textContent = `${state.days} ${pluralizeDays(state.days)} (${nights} ${pluralizeNights(nights)})`;
+    if (durationDisplay) {
+      durationDisplay.textContent = `${state.days} ${pluralizeDays(state.days)} (${nights} ${pluralizeNights(nights)})`;
+    }
 
     // 2. Pax logic & DSNHS limit
     state.needSecondGuide = state.pax > 8;
-    if (state.needSecondGuide) {
-      dsnsWarning.classList.remove('hidden');
-    } else {
-      dsnsWarning.classList.add('hidden');
+    if (dsnsWarning) {
+      dsnsWarning.classList.toggle('hidden', !state.needSecondGuide);
     }
 
     // 3. Guide cost calculation
@@ -123,7 +142,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // 4. Gear calculation
     let gearCost = 0;
     if (state.rentTent) {
-      // 1 tent per 2 persons
       const tentsCount = Math.ceil(state.pax / 2);
       gearCost += tentsCount * 250 * state.days;
     }
@@ -137,21 +155,22 @@ document.addEventListener('DOMContentLoaded', () => {
     // 5. Logistics (bus transfer per person)
     const totalLogistics = state.logistics * state.pax;
 
-    // 6. Base total and Eco fund (3%)
-    const grandTotal = totalGuideCost + gearCost + totalLogistics;
+    // 6. Base total and Eco fund (3%) with zero-division & NaN protection
+    const rawTotal = totalGuideCost + gearCost + totalLogistics;
+    const grandTotal = Number.isFinite(rawTotal) && rawTotal >= 0 ? rawTotal : 0;
     const ecoFund = Math.round(grandTotal * 0.03);
-    const perPerson = Math.round(grandTotal / state.pax);
+    const perPerson = state.pax > 0 ? Math.round(grandTotal / state.pax) : 0;
 
-    // 7. Update DOM (<100ms)
-    const formattedTotal = formatMoney(grandTotal);
-    const formattedPerPerson = formatMoney(perPerson);
-    const formattedEco = formatMoney(ecoFund);
+    // 7. Update DOM (<100ms) safely via textContent
+    const formattedTotal = safeMoney(grandTotal);
+    const formattedPerPerson = safeMoney(perPerson);
+    const formattedEco = safeMoney(ecoFund);
 
-    baseCostDisplay.textContent = formattedTotal;
-    ecoFundDisplay.textContent = formattedEco;
-    grandTotalDisplay.textContent = formattedTotal;
-    perPersonDisplay.textContent = `${formattedPerPerson} / особа`;
-    mobileStickyPrice.textContent = formattedTotal;
+    if (baseCostDisplay) baseCostDisplay.textContent = formattedTotal;
+    if (ecoFundDisplay) ecoFundDisplay.textContent = formattedEco;
+    if (grandTotalDisplay) grandTotalDisplay.textContent = formattedTotal;
+    if (perPersonDisplay) perPersonDisplay.textContent = `${formattedPerPerson} / особа`;
+    if (mobileStickyPrice) mobileStickyPrice.textContent = formattedTotal;
 
     const calcTime = performance.now() - startTime;
     // console.log(`Live calculation time: ${calcTime.toFixed(2)}ms`);
@@ -174,26 +193,32 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // --- Event Listeners for Calculator ---
-  durationRange.addEventListener('input', (e) => {
-    state.days = parseInt(e.target.value, 10);
-    calculate();
-  });
-
-  paxMinus.addEventListener('click', () => {
-    if (state.pax > 1) {
-      state.pax--;
-      paxValueEl.textContent = state.pax;
+  if (durationRange) {
+    durationRange.addEventListener('input', (e) => {
+      state.days = sanitizeInt(e.target.value, 1, 14, 3);
       calculate();
-    }
-  });
+    });
+  }
 
-  paxPlus.addEventListener('click', () => {
-    if (state.pax < 16) {
-      state.pax++;
-      paxValueEl.textContent = state.pax;
-      calculate();
-    }
-  });
+  if (paxMinus && paxValueEl) {
+    paxMinus.addEventListener('click', () => {
+      if (state.pax > 1) {
+        state.pax--;
+        paxValueEl.textContent = state.pax;
+        calculate();
+      }
+    });
+  }
+
+  if (paxPlus && paxValueEl) {
+    paxPlus.addEventListener('click', () => {
+      if (state.pax < 16) {
+        state.pax++;
+        paxValueEl.textContent = state.pax;
+        calculate();
+      }
+    });
+  }
 
   guideRadios.forEach(radio => {
     radio.addEventListener('change', () => {
@@ -202,24 +227,31 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  gearTent.addEventListener('change', (e) => {
-    state.rentTent = e.target.checked;
-    calculate();
-  });
-  gearBag.addEventListener('change', (e) => {
-    state.rentBag = e.target.checked;
-    calculate();
-  });
-  gearPoles.addEventListener('change', (e) => {
-    state.rentPoles = e.target.checked;
-    calculate();
-  });
+  if (gearTent) {
+    gearTent.addEventListener('change', (e) => {
+      state.rentTent = Boolean(e.target.checked);
+      calculate();
+    });
+  }
+  if (gearBag) {
+    gearBag.addEventListener('change', (e) => {
+      state.rentBag = Boolean(e.target.checked);
+      calculate();
+    });
+  }
+  if (gearPoles) {
+    gearPoles.addEventListener('change', (e) => {
+      state.rentPoles = Boolean(e.target.checked);
+      calculate();
+    });
+  }
 
   transferRadios.forEach(radio => {
     radio.addEventListener('change', (e) => {
       document.querySelectorAll('.radio-inline').forEach(l => l.classList.remove('selected'));
-      e.target.closest('.radio-inline').classList.add('selected');
-      state.logistics = parseInt(e.target.value, 10);
+      const label = e.target.closest('.radio-inline');
+      if (label) label.classList.add('selected');
+      state.logistics = sanitizeInt(e.target.value, 0, 20000, 800);
       calculate();
     });
   });
