@@ -26,8 +26,9 @@ document.addEventListener('DOMContentLoaded', () => {
   if (burgerBtn && navMenu) {
     burgerBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      navMenu.classList.toggle('open');
-      burgerBtn.classList.toggle('active');
+      const isOpen = navMenu.classList.toggle('open');
+      burgerBtn.classList.toggle('active', isOpen);
+      burgerBtn.setAttribute('aria-expanded', String(isOpen));
     });
 
     // Close nav on click outside
@@ -35,6 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!navMenu.contains(e.target) && !burgerBtn.contains(e.target)) {
         navMenu.classList.remove('open');
         burgerBtn.classList.remove('active');
+        burgerBtn.setAttribute('aria-expanded', 'false');
       }
     });
 
@@ -43,6 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
       link.addEventListener('click', () => {
         navMenu.classList.remove('open');
         burgerBtn.classList.remove('active');
+        burgerBtn.setAttribute('aria-expanded', 'false');
       });
     });
   }

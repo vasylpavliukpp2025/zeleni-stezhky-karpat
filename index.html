@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Платформа еко-туризму «Зелені стежки Карпат» — онлайн-калькулятор вартості туру, верифіковані гіди стандарту ДСНС, інтерактивна карта маршрутів, прокат спорядження та екотуризм Leave No Trace.">
   <meta name="keywords" content="еко-туризм Карпати, походи в гори, калькулятор туру, гіди ДСНС, прокат наметів, Ворохта, Чорногора">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0D1612">
   <title>Зелені стежки Карпат — Цілісний Landing Page еко-туризму</title>
   <link rel="icon" type="image/png" href="assets/images/logo.png">
 
@@ -90,7 +92,7 @@
         </a>
 
         <!-- Mobile Burger -->
-        <button class="burger-btn md:hidden p-2.5 rounded-lg border border-[#263B31] bg-[#17241E] text-[#F2F5F3] focus:outline-none focus:ring-2 focus:ring-emerald-500" id="burgerBtn" type="button" aria-label="Відкрити меню навігації">
+        <button class="burger-btn md:hidden p-2.5 rounded-lg border border-[#263B31] bg-[#17241E] text-[#F2F5F3] focus:outline-none focus:ring-2 focus:ring-emerald-500" id="burgerBtn" type="button" aria-label="Відкрити меню навігації" aria-expanded="false" aria-controls="navMenu">
           <span></span><span></span><span></span>
         </button>
       </div>
@@ -1067,23 +1069,23 @@
   </div>
 
   <!-- JavaScript Engines -->
-  <script src="assets/js/script.js"></script>
+  <script src="assets/js/script.js" defer></script>
   <!-- Модуль клієнтської валідації форми зворотного зв'язку (Лабораторна робота №9) -->
-  <script src="assets/js/validation.js"></script>
+  <script src="assets/js/validation.js" defer></script>
   <!-- Динамічний інформер (Лабораторна робота №7: асинхронне підключення) -->
   <script src="assets/js/weather-informer.js" async defer></script>
 
   <!-- ==================== JS-БІБЛІОТЕКИ ТА ПЛАГІНИ (Лабораторна робота №10) ==================== -->
   <!-- 1. Swiper.js v11 (Мобільний сенсорний слайдер) -->
-  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
 
   <!-- 2. Fancybox v5 (Модальна фотогалерея та зум) -->
-  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js" defer></script>
 
   <!-- 3. Typed.js v2 (Ефект живого друкування тексту) -->
-  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12" defer></script>
 
   <!-- 4. Скрипт конфігурації та ініціалізації медіаплагінів -->
-  <script src="assets/js/plugins-init.js"></script>
+  <script src="assets/js/plugins-init.js" defer></script>
 </body>
 </html>
